@@ -1,0 +1,358 @@
+@layer reset, base, theme, components, utilities;
+
+@layer reset {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  input, button, textarea, select {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark light;
+    
+    /* Design Tokens (OKLCH Color Space) */
+    --bg-app: light-dark(oklch(0.97 0.01 160), oklch(0.08 0.015 160));
+    --bg-surface: light-dark(oklch(1.0 0.0 0), oklch(0.12 0.02 160));
+    --bg-surface-subtle: light-dark(oklch(0.95 0.01 160), oklch(0.15 0.025 160));
+    
+    --text-primary: light-dark(oklch(0.15 0.015 160), oklch(0.95 0.01 160));
+    --text-secondary: light-dark(oklch(0.45 0.02 160), oklch(0.7 0.02 160));
+    --text-muted: light-dark(oklch(0.6 0.01 160), oklch(0.5 0.015 160));
+    
+    --border-subtle: light-dark(oklch(0.9 0.01 160), oklch(0.2 0.03 160 / 0.6));
+    --border-strong: light-dark(oklch(0.8 0.02 160), oklch(0.28 0.04 160));
+    --border-focus: light-dark(oklch(0.6 0.12 160), oklch(0.7 0.15 160));
+    
+    /* Brand Accents */
+    --brand-primary: light-dark(oklch(0.5 0.15 160), oklch(0.72 0.16 160));
+    --brand-glow: light-dark(oklch(0.5 0.15 160 / 0.12), oklch(0.72 0.16 160 / 0.15));
+    --brand-secondary: light-dark(oklch(0.45 0.12 200), oklch(0.65 0.15 200)); /* Cyan */
+    
+    /* GHG Scopes (Distinct Premium Colors) */
+    --scope-1: light-dark(oklch(0.55 0.18 35), oklch(0.65 0.2 35));   /* Red-Orange (Stationary/Mobile Combustion) */
+    --scope-2: light-dark(oklch(0.6 0.15 75), oklch(0.72 0.18 75));   /* Amber-Yellow (Electricity) */
+    --scope-3: light-dark(oklch(0.5 0.16 230), oklch(0.65 0.18 230)); /* Indigo-Blue (Supply Chain/Travel) */
+    
+    /* Semantic Feedback */
+    --success: light-dark(oklch(0.55 0.15 140), oklch(0.72 0.16 140));
+    --warning: light-dark(oklch(0.6 0.14 70), oklch(0.72 0.15 70));
+    --error: light-dark(oklch(0.5 0.18 25), oklch(0.62 0.2 25));
+    
+    /* Font Families */
+    --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    
+    /* Card details */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    
+    --shadow-sm: 0 2px 8px light-dark(rgba(0,0,0,0.04), rgba(0,0,0,0.2));
+    --shadow-md: 0 8px 24px light-dark(rgba(0,0,0,0.06), rgba(0,0,0,0.4));
+    --shadow-glow: 0 0 24px var(--brand-glow);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    line-height: 1.5;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Custom Premium Scrollbar */
+  * {
+    scrollbar-color: var(--border-strong) transparent;
+    scrollbar-width: thin;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: var(--radius-sm);
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--brand-primary);
+  }
+
+  /* Selection styling */
+  ::selection {
+    background: var(--brand-primary);
+    color: var(--bg-surface);
+  }
+}
+
+@layer theme {
+  /* Toggle / classes for explicit mode if needed */
+  .dark-theme {
+    color-scheme: dark;
+  }
+  .light-theme {
+    color-scheme: light;
+  }
+}
+
+@layer components {
+  /* Layout Grid containers */
+  .app-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-block-size: 100dvh;
+  }
+  
+  @media (max-width: 1024px) {
+    .app-container {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+    }
+  }
+
+  /* Sidebar styling */
+  .sidebar {
+    background-color: var(--bg-surface);
+    border-inline-end: 1px solid var(--border-subtle);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    position: sticky;
+    top: 0;
+    block-size: 100dvh;
+    overflow-y: auto;
+  }
+  
+  @media (max-width: 1024px) {
+    .sidebar {
+      position: static;
+      block-size: auto;
+      padding: 1.5rem;
+      border-inline-end: none;
+      border-block-end: 1px solid var(--border-subtle);
+      gap: 1.5rem;
+    }
+  }
+
+  /* Glass Card */
+  .glass-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 250px;
+  }
+  
+  .glass-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .glass-card.interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--brand-primary);
+  }
+
+  /* Interactive Button styles */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    transition: all 0.2s ease;
+    outline-offset: 4px;
+  }
+  
+  .btn:focus-visible {
+    outline: 2px solid var(--border-focus);
+  }
+
+  .btn-primary {
+    background-color: var(--brand-primary);
+    color: var(--bg-app);
+    box-shadow: 0 4px 12px var(--brand-glow);
+  }
+  
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 16px var(--brand-glow);
+  }
+  
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+  
+  .btn-secondary {
+    background-color: var(--bg-surface-subtle);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+  }
+  
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-surface);
+    border-color: var(--border-strong);
+  }
+  
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Text Field */
+  .input-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface-subtle);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .input-field:focus {
+    border-color: var(--brand-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--brand-glow);
+  }
+  
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+}
+
+@layer utilities {
+  .flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  
+  @media (max-width: 768px) {
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 1024px) {
+    .grid-3 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .text-brand {
+    color: var(--brand-primary);
+  }
+  
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.6rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  
+  .badge-success {
+    background-color: oklch(from var(--success) l c h / 0.15);
+    color: var(--success);
+    border: 1px solid oklch(from var(--success) l c h / 0.3);
+  }
+  
+  .badge-warning {
+    background-color: oklch(from var(--warning) l c h / 0.15);
+    color: var(--warning);
+    border: 1px solid oklch(from var(--warning) l c h / 0.3);
+  }
+  
+  .badge-error {
+    background-color: oklch(from var(--error) l c h / 0.15);
+    color: var(--error);
+    border: 1px solid oklch(from var(--error) l c h / 0.3);
+  }
+
+  .badge-info {
+    background-color: oklch(from var(--brand-secondary) l c h / 0.15);
+    color: var(--brand-secondary);
+    border: 1px solid oklch(from var(--brand-secondary) l c h / 0.3);
+  }
+  
+  .glass-blur {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 10px var(--brand-glow);
+  }
+}
